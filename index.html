@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>锦涔游戏</title>
-<meta name="description" content="锦涔游戏大厅 · 云海剑仙，吕知谦制作">
+<meta name="description" content="锦涔游戏大厅 · 云海剑仙 · 2048，吕知谦制作">
 <meta name="theme-color" content="#16241f">
 <meta property="og:title" content="锦涔游戏">
-<meta property="og:description" content="锦涔游戏大厅 · 云海剑仙，吕知谦制作">
+<meta property="og:description" content="锦涔游戏大厅 · 云海剑仙 · 2048，吕知谦制作">
 <style>
 :root{color-scheme:light;--bg:#0b1020;--bg-deep:#070b16;--surface:#141c33;--text:#f3ead8;--dim:#9aa5c2;--border:#2a3557;--gold:#e8b34b;--gold2:#b98a1d;--red:#b03a2e;--paper:#eef0e4;--paper2:#e3ead9;--card:#f7f5ec;--ink:#1c2b28;--gdim:#5d6f68;--faint:#8aa094;--jade:#2f6f5e;--jade-deep:#1e4a3e;--line:#d8dfcd;--font-display:"Songti SC","STSong","Noto Serif SC","SimSun",serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -341,6 +341,75 @@ input[type=text]::placeholder{color:var(--faint)}
 .meridian-dots{display:flex;gap:5px;margin:8px 0}
 .meridian-dots span{width:26px;height:9px;border-radius:99px;background:#d8dfcd}
 .meridian-dots span.on{background:linear-gradient(90deg,var(--gold2),#e6c877)}
+
+/* ===== 2048 ===== */
+.cover-2048{height:210px;background:radial-gradient(120% 140% at 20% 0%,#3a2f22,#241c13 70%);display:flex;align-items:center;justify-content:center;padding:18px}
+.cover-2048 .mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(100%,330px)}
+.cover-2048 .ct{aspect-ratio:1.55;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:21px;font-variant-numeric:tabular-nums;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
+.cover-2048 .ct.big{font-size:19px}
+#g2048{--g-bg:#f3efe7;--g-bg2:#ece5d8;--g-ink:#4a4238;--g-muted:#8a7f6f;--g-board:#b8a894;--g-cell:rgba(238,228,218,.42);--g-card:#fffdf8;--g-line:rgba(119,110,101,.16);--g-score:#a89a86;--g-btn:#8f7a66;--g-btn-hover:#7d6854;--g-btn2:rgba(255,253,248,.75);--g-shadow:0 18px 44px rgba(84,66,44,.20),0 3px 10px rgba(84,66,44,.12);--g-overlay:rgba(250,246,238,.82);--bs:max(260px,min(92vw,460px,calc(100dvh - 352px)));min-height:100dvh;background:radial-gradient(1100px 520px at 50% -12%,var(--g-bg2),transparent 65%),var(--g-bg);color:var(--g-ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+@media(prefers-color-scheme:dark){#g2048{--g-bg:#171512;--g-bg2:#100f0d;--g-ink:#ece4d6;--g-muted:#a79a87;--g-board:#2f2a24;--g-cell:rgba(238,228,218,.09);--g-card:#221f1b;--g-line:rgba(238,228,218,.12);--g-score:#3a342c;--g-btn:#c98a4b;--g-btn-hover:#b97a3e;--g-btn2:rgba(255,255,255,.06);--g-shadow:0 18px 44px rgba(0,0,0,.5),0 3px 10px rgba(0,0,0,.4);--g-overlay:rgba(23,21,18,.82)}}
+#g2048 .g-wrap{width:min(94vw,470px);margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 0 16px;display:flex;flex-direction:column}
+#g2048 .g-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+#g2048 .g-back{padding:6px 14px;border:1px solid var(--g-line);border-radius:999px;background:var(--g-btn2);color:var(--g-ink);font-size:13.5px;font-weight:600;min-height:34px}
+#g2048 .g-brand{font-size:12.5px;letter-spacing:.3em;color:var(--g-muted)}
+#g2048 header{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
+#g2048 .g-title h1{margin:0;font-size:clamp(44px,13vw,64px);line-height:.95;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#g2048 .g-title h1 .accent{color:#e8913a}
+#g2048 .g-title p{margin:7px 0 0;font-size:13.5px;color:var(--g-muted)}
+#g2048 .g-scores{display:flex;gap:8px;flex:none;padding-bottom:2px}
+#g2048 .g-score{position:relative;min-width:76px;text-align:center;background:var(--g-score);border-radius:10px;padding:7px 12px 8px;color:#fff8ee}
+#g2048 .g-score .label{font-size:11px;letter-spacing:.28em;text-indent:.28em;opacity:.85;font-weight:600}
+#g2048 .g-score .value{font-size:23px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+#g2048 .g-score .plus{position:absolute;left:50%;top:2px;transform:translateX(-50%);font-size:17px;font-weight:800;color:#f5a742;pointer-events:none;animation:g-rise .65s ease-out forwards;text-shadow:0 1px 0 rgba(0,0,0,.12)}
+@keyframes g-rise{0%{opacity:0;transform:translate(-50%,6px)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-30px)}}
+#g2048 .g-controls{display:flex;align-items:center;gap:9px;margin:16px 0 13px}
+#g2048 .g-controls button,#g2048 .g-overlay button{border-radius:10px;min-height:42px;padding:0 18px;font-size:15px;font-weight:700;transition:background .15s,transform .08s,opacity .15s}
+#g2048 button:focus-visible{outline:3px solid #e8913a;outline-offset:2px}
+#g2048 .btn-new{background:var(--g-btn);color:#fff8ee}
+#g2048 .btn-new:hover{background:var(--g-btn-hover)}
+#g2048 .btn-undo,#g2048 .btn-ghost{background:var(--g-btn2);color:var(--g-ink);border:1px solid var(--g-line)}
+#g2048 .btn-undo:disabled{opacity:.38;cursor:default;transform:none}
+#g2048 .g-stats{margin-left:auto;text-align:right;font-size:12.5px;color:var(--g-muted);line-height:1.55;font-variant-numeric:tabular-nums}
+#g2048 .g-stats b{color:var(--g-ink)}
+#g2048 .board-shell{position:relative;width:var(--bs);height:var(--bs);margin:0 auto}
+#g2048 .board{position:absolute;inset:0;background:var(--g-board);border-radius:14px;box-shadow:var(--g-shadow);touch-action:none;user-select:none;-webkit-user-select:none;--gap:calc(var(--bs)*.028);--cell:calc((var(--bs) - var(--gap)*5)/4)}
+#g2048 .grid-bg{position:absolute;inset:var(--gap);display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:var(--gap)}
+#g2048 .grid-bg i{background:var(--g-cell);border-radius:8px;display:block}
+#g2048 .tile{position:absolute;left:var(--gap);top:var(--gap);width:var(--cell);height:var(--cell);transition:transform 115ms ease-in-out;will-change:transform;z-index:2}
+#g2048 .tile-inner{width:100%;height:100%;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;box-shadow:inset 0 -2px 0 rgba(0,0,0,.06)}
+#g2048 .tile.spawn .tile-inner{animation:g-spawn .18s ease-out}
+#g2048 .tile.pop .tile-inner{animation:g-pop .18s ease-in-out}
+@keyframes g-spawn{0%{transform:scale(0)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes g-pop{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+#g2048 .d1,#g2048 .d2{font-size:calc(var(--bs)*.115)}
+#g2048 .d3{font-size:calc(var(--bs)*.098)}
+#g2048 .d4{font-size:calc(var(--bs)*.078)}
+#g2048 .d5{font-size:calc(var(--bs)*.062)}
+.v2{background:#eee4da;color:#776e65}.v4{background:#ede0c8;color:#776e65}
+.v8{background:#f2b179;color:#fff7ec}.v16{background:#f59563;color:#fff7ec}
+.v32{background:#f67c5f;color:#fff7ec}.v64{background:#f65e3b;color:#fff7ec}
+.v128{background:#edcf72;color:#fff7ec}.v256{background:#edcc61;color:#fff7ec}
+.v512{background:#edc850;color:#fff7ec}.v1024{background:#edc53f;color:#fff7ec}
+#g2048 .v128{box-shadow:0 0 18px 2px rgba(237,207,114,.45),inset 0 -2px 0 rgba(0,0,0,.06)}
+#g2048 .v256{box-shadow:0 0 20px 3px rgba(237,204,97,.5),inset 0 -2px 0 rgba(0,0,0,.06)}
+#g2048 .v512{box-shadow:0 0 22px 4px rgba(237,200,80,.55),inset 0 -2px 0 rgba(0,0,0,.06)}
+#g2048 .v1024{box-shadow:0 0 26px 5px rgba(237,197,63,.6),inset 0 -2px 0 rgba(0,0,0,.06)}
+.v2048{background:linear-gradient(145deg,#f6d365,#edc22e 55%,#e8a91c);color:#fff7ec}
+#g2048 .v2048{box-shadow:0 0 34px 8px rgba(237,194,46,.7),inset 0 -2px 0 rgba(0,0,0,.08)}
+#g2048 .vsuper{background:#3c3a33;color:#f6d365;box-shadow:0 0 26px 5px rgba(60,58,51,.45),inset 0 -2px 0 rgba(0,0,0,.2)}
+#g2048 .g-overlay{position:absolute;inset:0;z-index:10;border-radius:14px;background:var(--g-overlay);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px;animation:g-fade .3s ease-out}
+#g2048 .g-overlay.show{display:flex}
+@keyframes g-fade{from{opacity:0}to{opacity:1}}
+#g2048 .g-overlay h2{margin:0;font-size:clamp(34px,9vw,46px);font-weight:800}
+#g2048 .g-overlay p{margin:0 0 10px;color:var(--g-muted);font-size:14.5px;line-height:1.6}
+#g2048 .g-overlay p b{color:var(--g-ink)}
+#g2048 .g-overlay .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#g2048 .g-hint{margin:15px 0 0;text-align:center;font-size:13px;color:var(--g-muted);line-height:1.7}
+#g2048 .g-hint kbd{font:inherit;font-size:11.5px;padding:1px 6px;border-radius:5px;border:1px solid var(--g-line);border-bottom-width:2px;background:var(--g-card);color:var(--g-ink)}
+#g2048 .g-foot{margin-top:10px;text-align:center;font-size:12.5px;color:var(--g-muted);letter-spacing:.14em}
+@media(max-height:700px){#g2048 .g-title p,#g2048 .g-hint{display:none}#g2048 .g-controls{margin:10px 0}#g2048{--bs:max(260px,min(92vw,460px,calc(100dvh - 300px)))}}
+@media(prefers-reduced-motion:reduce){#g2048 .tile{transition-duration:1ms}#g2048 .tile.spawn .tile-inner,#g2048 .tile.pop .tile-inner,#g2048 .g-score .plus,#g2048 .g-overlay{animation-duration:1ms}}
 </style>
 </head>
 <body>
@@ -352,7 +421,7 @@ input[type=text]::placeholder{color:var(--faint)}
       <div class="lanterns" aria-hidden="true"><span></span><span style="animation-delay:.35s"></span><span style="animation-delay:.7s"></span><span style="animation-delay:1.05s"></span><span style="animation-delay:1.4s"></span></div>
       <h1 class="font-display gold-text">锦涔游戏</h1>
       <p class="byline font-display">吕知谦 制作</p>
-      <p class="sub">已收录 1 款游戏，想玩哪个点哪个</p>
+      <p class="sub">已收录 2 款游戏，想玩哪个点哪个</p>
     </div>
   </header>
   <main class="hall-main">
@@ -369,7 +438,23 @@ input[type=text]::placeholder{color:var(--faint)}
           <button class="play-btn" id="play-btn" type="button">开始游戏</button>
         </div>
       </article>
-      <div class="slot"><div class="big">✦</div><div class="t">敬请期待</div><div class="s">新游戏正在路上</div></div>
+      <article class="game-card">
+        <div class="cover">
+          <div class="cover-2048" role="img" aria-label="2048 封面，数字方块从 2 一路合并到 2048">
+            <div class="mini" aria-hidden="true">
+              <span class="ct v2">2</span><span class="ct v4">4</span><span class="ct v8">8</span><span class="ct v16">16</span>
+              <span class="ct v32">32</span><span class="ct v64">64</span><span class="ct v512">512</span><span class="ct big v2048">2048</span>
+            </div>
+          </div>
+          <span class="badge">益智 · 数字 · 合并</span>
+        </div>
+        <div class="body">
+          <h2 class="font-display">2048</h2>
+          <p>滑动合并相同数字，2、4、8、16 一路翻倍，合出 2048 就赢了。棋盘填满、无路可走就结束。</p>
+          <div class="meta" id="g2048-meta">经典数字合并，滑动就能玩</div>
+          <button class="play-btn" id="play-2048" type="button">开始游戏</button>
+        </div>
+      </article>
       <div class="slot"><div class="big">✦</div><div class="t">敬请期待</div><div class="s">新游戏正在路上</div></div>
       <div class="slot"><div class="big">✦</div><div class="t">敬请期待</div><div class="s">新游戏正在路上</div></div>
       <div class="slot"><div class="big">✦</div><div class="t">敬请期待</div><div class="s">新游戏正在路上</div></div>
@@ -391,6 +476,45 @@ input[type=text]::placeholder{color:var(--faint)}
     <main id="view"></main>
   </div>
   <nav class="bottom-nav" aria-label="游戏栏目"><div class="inner" id="bottom-nav"></div></nav>
+</div>
+<div id="g2048" hidden>
+  <div class="g-wrap">
+    <div class="g-topbar">
+      <button class="g-back" id="g2048-back" type="button">← 大厅</button>
+      <span class="g-brand">锦涔游戏</span>
+    </div>
+    <header>
+      <div class="g-title">
+        <h1>2048<span class="accent">.</span></h1>
+        <p>合并相同数字，冲向 2048</p>
+      </div>
+      <div class="g-scores">
+        <div class="g-score" id="g2048-scoreBox"><div class="label">分数</div><div class="value" id="g2048-score">0</div></div>
+        <div class="g-score"><div class="label">最高</div><div class="value" id="g2048-best">0</div></div>
+      </div>
+    </header>
+    <div class="g-controls">
+      <button class="btn-new" id="g2048-new" type="button">新游戏</button>
+      <button class="btn-undo" id="g2048-undo" type="button" disabled>↩ 撤销一步</button>
+      <div class="g-stats">
+        <div>最大方块 <b id="g2048-max">—</b></div>
+        <div>已走 <b id="g2048-moves">0</b> 步</div>
+      </div>
+    </div>
+    <div class="board-shell">
+      <div class="board" id="g2048-board" role="application" aria-label="2048 棋盘，滑动或用方向键移动方块">
+        <div class="grid-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div id="g2048-tiles"></div>
+      </div>
+      <div class="g-overlay" id="g2048-overlay" role="dialog" aria-modal="true" aria-labelledby="g2048-ovTitle">
+        <h2 id="g2048-ovTitle"></h2>
+        <p id="g2048-ovText"></p>
+        <div class="row" id="g2048-ovBtns"></div>
+      </div>
+    </div>
+    <p class="g-hint">手机在棋盘上滑动 · 电脑用 <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 或 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> · <kbd>Z</kbd> 撤销</p>
+    <div class="g-foot">吕知谦 制作</div>
+  </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
 <div id="modal-root"></div>
@@ -2453,6 +2577,7 @@ function refreshLobby(){
   $("#save-meta").textContent="新弟子入门，从炼气三层开始";
   $("#play-btn").textContent="开始游戏";
  }
+ refresh2048Meta();
 }
 $("#play-btn").onclick=()=>{
  S=loadSave()||freshSave();
@@ -2473,6 +2598,199 @@ $("#back-hall").onclick=()=>{
  $("#game").hidden=true;$("#lobby").hidden=false;
  refreshLobby();window.scrollTo(0,0);
 };
+
+/* ===== 2048（站内版，进度存本机浏览器，每位朋友各自新存档） ===== */
+let refresh2048Meta=function(){};
+(function(){
+  var SIZE=4,ANIM=120,KEY_BEST="jincen_2048_best_v1",KEY_STATE="jincen_2048_state_v1";
+  var root=document.getElementById('g2048');
+  var boardEl=document.getElementById('g2048-board'),tilesEl=document.getElementById('g2048-tiles');
+  var scoreEl=document.getElementById('g2048-score'),bestEl=document.getElementById('g2048-best');
+  var scoreBox=document.getElementById('g2048-scoreBox'),maxEl=document.getElementById('g2048-max'),movesEl=document.getElementById('g2048-moves');
+  var btnNew=document.getElementById('g2048-new'),btnUndo=document.getElementById('g2048-undo');
+  var overlay=document.getElementById('g2048-overlay'),ovTitle=document.getElementById('g2048-ovTitle');
+  var ovText=document.getElementById('g2048-ovText'),ovBtns=document.getElementById('g2048-ovBtns');
+  var grid=[],score=0,moves=0,won=false,keepPlaying=false,over=false;
+  var undoSnap=null,animating=false,pendingDir=null,nextId=1,best=0,inited=false;
+  try{best=parseInt(localStorage.getItem(KEY_BEST)||'0',10)||0;}catch(e){}
+  function emptyGrid(){var g=[];for(var r=0;r<SIZE;r++)g.push([null,null,null,null]);return g;}
+  function inBounds(r,c){return r>=0&&r<SIZE&&c>=0&&c<SIZE;}
+  function tileClass(v){return v<=2048?'v'+v:'vsuper';}
+  function createTile(value,r,c,spawn){
+    var el=document.createElement('div');el.className='tile'+(spawn?' spawn':'');
+    var inner=document.createElement('div');el.appendChild(inner);
+    var tile={id:nextId++,value:value,r:r,c:c,el:el,inner:inner,merged:false};
+    paintTile(tile);positionTile(tile);tilesEl.appendChild(el);
+    if(spawn)setTimeout(function(){el.classList.remove('spawn');},220);
+    return tile;
+  }
+  function paintTile(tile){var v=tile.value;tile.inner.className='tile-inner '+tileClass(v)+' d'+String(v).length;tile.inner.textContent=v;}
+  function positionTile(tile){tile.el.style.transform='translate(calc('+tile.c+' * (var(--cell) + var(--gap))), calc('+tile.r+' * (var(--cell) + var(--gap))))';}
+  function snapshot(){
+    var vals=[];
+    for(var r=0;r<SIZE;r++){var row=[];for(var c=0;c<SIZE;c++)row.push(grid[r][c]?grid[r][c].value:0);vals.push(row);}
+    return{grid:vals,score:score,moves:moves,won:won,keepPlaying:keepPlaying};
+  }
+  function saveGame(){
+    try{localStorage.setItem(KEY_BEST,String(best));var s=snapshot();s.undo=undoSnap;localStorage.setItem(KEY_STATE,JSON.stringify(s));}catch(e){}
+  }
+  function restore(snap){
+    tilesEl.innerHTML='';grid=emptyGrid();score=snap.score||0;moves=snap.moves||0;
+    won=!!snap.won;keepPlaying=!!snap.keepPlaying;over=false;
+    for(var r=0;r<SIZE;r++)for(var c=0;c<SIZE;c++){var v=snap.grid[r][c];if(v)grid[r][c]=createTile(v,r,c,false);}
+    hideOverlay();updateUI();
+  }
+  function loadSaved(){
+    try{
+      var raw=localStorage.getItem(KEY_STATE);if(!raw)return false;
+      var s=JSON.parse(raw);
+      if(!s||!s.grid||s.grid.length!==SIZE)return false;
+      undoSnap=s.undo||null;restore(s);
+      if(!movesAvailable()){over=true;showLose();}
+      return true;
+    }catch(e){return false;}
+  }
+  function randomEmptyCell(){
+    var cells=[];
+    for(var r=0;r<SIZE;r++)for(var c=0;c<SIZE;c++)if(!grid[r][c])cells.push([r,c]);
+    return cells.length?cells[Math.floor(Math.random()*cells.length)]:null;
+  }
+  function spawnRandom(){var cell=randomEmptyCell();if(!cell)return;grid[cell[0]][cell[1]]=createTile(Math.random()<0.9?2:4,cell[0],cell[1],true);}
+  function newGame(){
+    tilesEl.innerHTML='';grid=emptyGrid();score=0;moves=0;won=false;keepPlaying=false;over=false;
+    undoSnap=null;animating=false;pendingDir=null;hideOverlay();
+    spawnRandom();spawnRandom();updateUI();saveGame();
+  }
+  function maxTileValue(){var m=0;for(var r=0;r<SIZE;r++)for(var c=0;c<SIZE;c++)if(grid[r][c]&&grid[r][c].value>m)m=grid[r][c].value;return m;}
+  function movesAvailable(){
+    for(var r=0;r<SIZE;r++)for(var c=0;c<SIZE;c++){
+      var t=grid[r][c];if(!t)return true;
+      if(c+1<SIZE&&grid[r][c+1]&&grid[r][c+1].value===t.value)return true;
+      if(r+1<SIZE&&grid[r+1][c]&&grid[r+1][c].value===t.value)return true;
+    }
+    return false;
+  }
+  function updateUI(){
+    if(score>best)best=score;
+    scoreEl.textContent=score;bestEl.textContent=best;
+    var m=maxTileValue();maxEl.textContent=m?m:'—';movesEl.textContent=moves;
+    btnUndo.disabled=!undoSnap||animating;
+  }
+  function showGain(n){var s=document.createElement('div');s.className='plus';s.textContent='+'+n;scoreBox.appendChild(s);setTimeout(function(){s.remove();},700);}
+  function buzz(pattern){try{if(navigator.vibrate)navigator.vibrate(pattern);}catch(e){}}
+  var DIRS={up:[-1,0],down:[1,0],left:[0,-1],right:[0,1]};
+  function move(dirName){
+    if(over||overlay.classList.contains('show'))return;
+    if(animating){pendingDir=dirName;return;}
+    var d=DIRS[dirName],dr=d[0],dc=d[1];
+    var rows=[0,1,2,3],cols=[0,1,2,3];
+    if(dr===1)rows.reverse();if(dc===1)cols.reverse();
+    var before=snapshot(),moved=false,gained=0,mergedAny=false,removals=[],pops=[];
+    for(var i=0;i<SIZE;i++)for(var j=0;j<SIZE;j++){var t=grid[i][j];if(t)t.merged=false;}
+    rows.forEach(function(r){cols.forEach(function(c){
+      var tile=grid[r][c];if(!tile)return;
+      var fr=r,fc=c;
+      while(true){var nr=fr+dr,nc=fc+dc;if(!inBounds(nr,nc)||grid[nr][nc])break;fr=nr;fc=nc;}
+      var nextR=fr+dr,nextC=fc+dc,next=inBounds(nextR,nextC)?grid[nextR][nextC]:null;
+      if(next&&next.value===tile.value&&!next.merged){
+        grid[r][c]=null;tile.r=nextR;tile.c=nextC;tile.el.style.zIndex=3;positionTile(tile);
+        next.merged=true;next.value*=2;gained+=next.value;mergedAny=true;moved=true;
+        removals.push(tile);pops.push(next);
+      }else if(fr!==r||fc!==c){
+        grid[r][c]=null;grid[fr][fc]=tile;tile.r=fr;tile.c=fc;positionTile(tile);moved=true;
+      }
+    });});
+    if(!moved)return;
+    undoSnap=before;moves++;
+    if(gained){score+=gained;showGain(gained);}
+    if(mergedAny)buzz(8);
+    animating=true;updateUI();
+    setTimeout(function(){
+      removals.forEach(function(t){t.el.remove();});
+      pops.forEach(function(t){
+        paintTile(t);t.el.style.zIndex=4;t.el.classList.remove('pop');void t.el.offsetWidth;t.el.classList.add('pop');
+        setTimeout(function(){t.el.classList.remove('pop');t.el.style.zIndex=2;},220);
+      });
+      spawnRandom();animating=false;updateUI();saveGame();
+      if(!won&&maxTileValue()>=2048){won=true;saveGame();buzz([30,60,30]);showWin();return;}
+      if(!movesAvailable()){over=true;buzz(60);showLose();return;}
+      if(pendingDir){var p=pendingDir;pendingDir=null;move(p);}
+    },ANIM);
+  }
+  function undo(){if(!undoSnap||animating)return;var snap=undoSnap;undoSnap=null;restore(snap);updateUI();saveGame();}
+  function showOverlay(title,html,buttons){
+    ovTitle.textContent=title;ovText.innerHTML=html;ovBtns.innerHTML='';
+    buttons.forEach(function(b){
+      var btn=document.createElement('button');btn.type='button';btn.textContent=b.label;
+      btn.className=b.primary?'btn-new':'btn-ghost';btn.addEventListener('click',b.onClick);ovBtns.appendChild(btn);
+    });
+    overlay.classList.add('show');
+    var first=ovBtns.querySelector('button');if(first)first.focus({preventScroll:true});
+  }
+  function hideOverlay(){overlay.classList.remove('show');}
+  function showWin(){
+    showOverlay('你赢了！','成功合出 <b>2048</b>，得分 <b>'+score+'</b>。<br>还可以继续挑战更大的数字。',[
+      {label:'继续挑战',primary:true,onClick:function(){keepPlaying=true;hideOverlay();saveGame();}},
+      {label:'新游戏',onClick:newGame}]);
+  }
+  function showLose(){
+    var buttons=[{label:'再来一局',primary:true,onClick:newGame}];
+    if(undoSnap)buttons.push({label:'↩ 撤销一步',onClick:undo});
+    showOverlay('游戏结束','棋盘满了，本局得分 <b>'+score+'</b>，最大方块 <b>'+maxTileValue()+'</b>。',buttons);
+  }
+  btnNew.addEventListener('click',function(){
+    if(moves>0&&!over){
+      showOverlay('开始新游戏？','当前进度（得分 <b>'+score+'</b>）会被清空。',[
+        {label:'新游戏',primary:true,onClick:newGame},
+        {label:'继续玩',onClick:hideOverlay}]);
+    }else newGame();
+  });
+  btnUndo.addEventListener('click',undo);
+  var KEYS={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',W:'up',S:'down',A:'left',D:'right'};
+  document.addEventListener('keydown',function(e){
+    if(root.hidden)return;
+    var t=e.target;
+    if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.key==='z'||e.key==='Z'){undo();return;}
+    var dir=KEYS[e.key];
+    if(dir){e.preventDefault();move(dir);}
+  });
+  var startX=null,startY=null;
+  boardEl.addEventListener('pointerdown',function(e){startX=e.clientX;startY=e.clientY;});
+  boardEl.addEventListener('pointerup',function(e){
+    if(startX===null)return;
+    var dx=e.clientX-startX,dy=e.clientY-startY;startX=startY=null;
+    if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
+    if(Math.abs(dx)>Math.abs(dy))move(dx>0?'right':'left');else move(dy>0?'down':'up');
+  });
+  boardEl.addEventListener('pointercancel',function(){startX=startY=null;});
+  boardEl.addEventListener('touchmove',function(e){e.preventDefault();},{passive:false});
+  refresh2048Meta=function(){
+    var meta=document.getElementById('g2048-meta'),btn=document.getElementById('play-2048'),saved=null;
+    try{best=Math.max(best,parseInt(localStorage.getItem(KEY_BEST)||'0',10)||0);saved=JSON.parse(localStorage.getItem(KEY_STATE)||'null');}catch(e){}
+    if(saved&&saved.moves>0){
+      meta.textContent='继续挑战：本局 '+saved.score+' 分 · 最高 '+best+' 分';
+      btn.textContent='继续游戏';
+    }else if(best>0){
+      meta.textContent='最高分 '+best+'，再冲一局？';
+      btn.textContent='开始游戏';
+    }else{
+      meta.textContent='经典数字合并，滑动就能玩';
+      btn.textContent='开始游戏';
+    }
+  };
+  document.getElementById('play-2048').onclick=function(){
+    document.getElementById('lobby').hidden=true;root.hidden=false;
+    if(!inited){inited=true;if(!loadSaved())newGame();updateUI();}
+    window.scrollTo(0,0);
+  };
+  document.getElementById('g2048-back').onclick=function(){
+    if(inited)saveGame();
+    root.hidden=true;document.getElementById('lobby').hidden=false;
+    refreshLobby();window.scrollTo(0,0);
+  };
+})();
 document.querySelectorAll("[data-img]").forEach(el=>{el.src=IMG[el.dataset.img];});
 document.body.style.backgroundImage="linear-gradient(rgba(16,28,24,.82),rgba(16,28,24,.9)),url("+IMG.shijie+")";
 const fav=document.createElement("link");fav.rel="icon";fav.href=IMG.cover;document.head.appendChild(fav);
